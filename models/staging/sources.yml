@@ -1,0 +1,29 @@
+# Source definitions for upstream data ingestion.
+#
+# These sources represent external data streams (e.g., Kafka topics)
+# that Materialize ingests via CREATE SOURCE statements. The actual
+# source creation is handled by the `source` materialization in
+# dedicated source models.
+
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw event data ingested from upstream systems"
+    schema: public
+    tables:
+      - name: pageviews
+        description: "Raw pageview events from the web application"
+        columns:
+          - name: id
+            description: "Unique event identifier"
+          - name: user_id
+            description: "User who triggered the pageview"
+          - name: url
+            description: "URL of the viewed page"
+          - name: timestamp
+            description: "Event timestamp"
+          - name: referrer
+            description: "Referrer URL"
+          - name: user_agent
+            description: "Browser user agent string"

@@ -1,0 +1,51 @@
+# dbt profile configuration for Materialize
+#
+# Copy this file to ~/.dbt/profiles.yml and update the connection
+# parameters to match your Materialize instance.
+#
+# For Materialize Cloud:
+#   host: <your-region>.aws.materialize.cloud
+#   port: 6875
+#   user: <your-email>
+#   pass: <your-app-password>
+#   sslmode: require
+#
+# For local development:
+#   host: localhost
+#   port: 6875
+#   user: materialize
+#   pass: (empty)
+#   sslmode: disable
+
+materialize_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: materialize
+      threads: 1
+      host: localhost
+      port: 6875
+      user: materialize
+      pass: ""
+      dbname: materialize
+      schema: public
+      cluster: quickstart
+      sslmode: disable
+      keepalives_idle: 0
+      connect_timeout: 10
+      retries: 1
+
+    prod:
+      type: materialize
+      threads: 4
+      host: "{{ env_var('MZ_HOST') }}"
+      port: 6875
+      user: "{{ env_var('MZ_USER') }}"
+      pass: "{{ env_var('MZ_PASSWORD') }}"
+      dbname: materialize
+      schema: public
+      cluster: production
+      sslmode: require
+      keepalives_idle: 0
+      connect_timeout: 30
+      retries: 3

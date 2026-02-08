@@ -1,0 +1,45 @@
+# dbt project configuration for Materialize integration
+#
+# This is a reference dbt_project.yml demonstrating how to configure
+# a dbt project targeting Materialize. Adapt it to your project needs.
+
+name: "materialize_dbt_project"
+version: "1.0.0"
+config-version: 2
+
+profile: "materialize_dbt_project"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Materialize-specific model configurations
+models:
+  materialize_dbt_project:
+    # Staging models: use views for lightweight transformations
+    staging:
+      +materialized: view
+      +cluster: quickstart
+
+    # Mart models: use materialized views for incrementally maintained results
+    marts:
+      +materialized: materialized_view
+      +cluster: quickstart
+
+# Variables for blue-green deployment
+vars:
+  deployment:
+    prod:
+      schemas:
+        - public
+      clusters:
+        - production

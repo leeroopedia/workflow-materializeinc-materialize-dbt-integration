@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: pageview_counts
+    description: "Real-time aggregated pageview counts per URL"
+    columns:
+      - name: url
+        description: "Page URL"
+        tests:
+          - not_null
+      - name: total_views
+        description: "Total number of pageviews for this URL"
+      - name: unique_users
+        description: "Number of distinct users who viewed this URL"
+      - name: last_viewed_at
+        description: "Timestamp of the most recent pageview"
